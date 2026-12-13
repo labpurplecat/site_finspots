@@ -507,28 +507,33 @@ footer .base { margin-top: 40px; padding-top: 16px; border-top: 1px solid rgba(2
 .ficha-pedido li::before { content: counter(passo); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--laranja); color: var(--marinho); font-weight: 800; font-size: 14px; display: grid; place-items: center; }
 .ficha-pedido li b { display: block; color: var(--marinho); }
 .ficha-pedido .btn { margin-top: 24px; }
-/* Análises em lista, com espaço para a thumb (assets/img/analises/analise-NN.webp, 16:9) */
-.lista-analises { display: grid; gap: 28px; margin-top: 40px; }
-.item-analise { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 36px; align-items: start; background: #fff; box-shadow: var(--sombra); padding: 28px; }
-.thumb-analise { position: relative; aspect-ratio: 16 / 9; background: var(--bloco); border: 1px solid var(--fio); overflow: hidden; display: grid; place-items: center; }
-.thumb-num { font-size: 56px; font-weight: 800; font-style: italic; letter-spacing: -1.5px; line-height: 1; color: #B9C0CE; }
-.thumb-analise img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.kicker-analise { display: block; font-family: var(--anton); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--laranja-texto); }
-.item-analise h3 { margin-top: 0; font-size: 24px; line-height: 1.2; }
+/* Análises em lista: ficha branca com a polaroid da thumb dentro (assets/img/analises/analise-NN.webp), sobre o cinza granulado */
+.catalogo { background: linear-gradient(rgba(236,239,244,0.55), rgba(236,239,244,0.55)), #EEF1F5 url('../img/grao.webp') 0 0 / 220px; background-blend-mode: normal, multiply; }
+.catalogo .grupo-cab p { color: var(--texto); }
+.lista-analises { display: grid; gap: 36px; margin-top: 44px; }
+.item-analise { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 44px; align-items: start; background: #fff; padding: 36px 36px 32px; box-shadow: var(--sombra-alta); }
+.thumb-analise { position: relative; margin-top: 10px; background: #fff; padding: 12px 12px 0; border: 1px solid var(--fio); box-shadow: 0 14px 30px rgba(20,30,50,0.16), 0 2px 6px rgba(20,30,50,0.10); transform: rotate(-2.5deg); }
+.item-analise:nth-child(even) .thumb-analise { transform: rotate(2deg); }
+.item-analise:nth-child(3n) .thumb-analise { transform: rotate(-1.2deg); }
+.thumb-foto { position: relative; aspect-ratio: 1 / 1; background: var(--bloco); overflow: hidden; }
+.thumb-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-analise figcaption { padding: 14px 4px 16px; font-family: var(--mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--texto-2); }
+.item-analise h3 { font-size: 24px; line-height: 1.2; }
 .item-analise .descubra { margin-top: 6px; font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--texto); }
-.item-detalhes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; margin-top: 20px; align-items: start; }
-.item-analise .rotulo { display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--texto-2); }
-.item-analise .requisitos ul { list-style: none; margin-top: 4px; }
+.item-analise .requisitos { margin-top: 22px; }
+.tag-req { display: inline-block; background: var(--laranja); color: #fff; font-family: var(--anton); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 10px; }
+.item-analise .requisitos ul { list-style: none; margin-top: 10px; }
 .item-analise .requisitos li { position: relative; padding: 7px 0 7px 20px; border-top: 1px solid var(--fio); font-size: 14.5px; line-height: 1.5; color: var(--texto); }
 .item-analise .requisitos li:last-child { border-bottom: 1px solid var(--fio); }
 .item-analise .requisitos li::before { content: ""; position: absolute; left: 2px; top: 15px; width: 8px; height: 8px; border-radius: 50%; background: var(--laranja); }
-.item-analise .impacto { background: var(--bloco); border-top: 1px solid var(--marinho); padding: 12px 14px; }
-.item-analise .impacto .rotulo { color: var(--marinho); }
-.item-analise .impacto p { margin-top: 4px; font-size: 14.5px; line-height: 1.55; font-weight: 600; color: var(--marinho); }
-.item-analise .btn { margin-top: 22px; }
+.item-analise .impacto { margin-top: 22px; }
+.item-analise .impacto h4 { font-size: 17px; font-weight: 800; font-style: italic; line-height: 1.3; color: var(--laranja-texto); }
+.item-analise .impacto p { margin-top: 6px; font-size: 15px; line-height: 1.6; color: var(--texto); }
+.item-analise .btn { margin-top: 24px; }
 @media (max-width: 900px) {
-  .item-analise { grid-template-columns: 1fr; gap: 22px; padding: 20px; }
-  .item-detalhes { grid-template-columns: 1fr; gap: 18px; }
+  .item-analise { grid-template-columns: 1fr; gap: 28px; padding: 26px 20px 24px; }
+  .thumb-analise, .item-analise:nth-child(even) .thumb-analise, .item-analise:nth-child(3n) .thumb-analise { margin-top: 6px; transform: rotate(-1deg); }
+  .thumb-foto { aspect-ratio: 16 / 9; }
 }
 @media (max-width: 1060px) and (min-width: 901px) { .fichas.tres { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) {
