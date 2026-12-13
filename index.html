@@ -115,6 +115,18 @@
       </div>
     </div>
 
+    <div class="comercial">
+      <p class="kicker">Assista</p>
+      <figure class="tela-video">
+        <span class="fita"></span>
+        <a class="video-capa" href="https://www.youtube.com/watch?v=Tg8Crjse7GE" data-video="Tg8Crjse7GE" aria-label="Assistir ao comercial da Finspots">
+          <img src="https://i.ytimg.com/vi/Tg8Crjse7GE/hqdefault.jpg" alt="" loading="lazy">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        </a>
+        <figcaption><span>Comercial Finspots</span><span>Clique para assistir</span></figcaption>
+      </figure>
+    </div>
+
     <div class="virada">
       <p class="pergunta">Você sabe quanto vendeu.<br><b>Mas sabe quanto ganhou?</b></p>
       <p class="tira-papel">O problema não é falta de dados. <span>É falta de resposta.</span></p>
@@ -361,6 +373,20 @@
   n.addEventListener("click", function (e) { if (e.target.tagName === "A") fecha(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") fecha(); });
 })();
+</script>
+<script>
+/* comercial: a capa vira o vídeo só no clique (o YouTube não carrega antes disso) */
+document.querySelectorAll('.video-capa').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    e.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.video + '?autoplay=1&rel=0&modestbranding=1';
+    f.title = 'Comercial Finspots';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    a.replaceWith(f);
+  });
+});
 </script>
 </body>
 </html>
