@@ -535,6 +535,9 @@ footer .base { margin-top: 40px; padding-top: 16px; border-top: 1px solid rgba(2
   .thumb-analise, .item-analise:nth-child(even) .thumb-analise, .item-analise:nth-child(3n) .thumb-analise { margin-top: 6px; transform: rotate(-1deg); }
   .thumb-foto { aspect-ratio: 16 / 9; }
 }
+/* Chamada final só com a ficha de dúvida, sobre kraft (página de análises) */
+.final.so-duvida .faixa { grid-template-columns: 1fr; min-height: 0; background: none; }
+.final.so-duvida .lado { grid-column: auto; padding: 72px 24px; }
 @media (max-width: 1060px) and (min-width: 901px) { .fichas.tres { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) {
   .ler-grade, .sob-grade { grid-template-columns: 1fr; gap: 40px; }
