@@ -511,7 +511,7 @@ footer .base { margin-top: 40px; padding-top: 16px; border-top: 1px solid rgba(2
 .catalogo { background: linear-gradient(rgba(236,239,244,0.55), rgba(236,239,244,0.55)), #EEF1F5 url('../img/grao.webp') 0 0 / 220px; background-blend-mode: normal, multiply; }
 .catalogo .grupo-cab p { color: var(--texto); }
 .lista-analises { display: grid; gap: 36px; margin-top: 44px; }
-.item-analise { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 44px; align-items: start; background: #fff; padding: 36px 36px 32px; box-shadow: var(--sombra-alta); }
+.item-analise { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; align-items: start; background: #fff; padding: 36px 36px 32px; box-shadow: var(--sombra-alta); }
 .thumb-analise { position: relative; margin-top: 10px; background: #fff; padding: 12px 12px 0; border: 1px solid var(--fio); box-shadow: 0 14px 30px rgba(20,30,50,0.16), 0 2px 6px rgba(20,30,50,0.10); transform: rotate(-2.5deg); }
 .item-analise:nth-child(even) .thumb-analise { transform: rotate(2deg); }
 .item-analise:nth-child(3n) .thumb-analise { transform: rotate(-1.2deg); }
