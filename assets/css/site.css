@@ -430,3 +430,21 @@ footer .base { margin-top: 40px; padding-top: 16px; border-top: 1px solid rgba(2
 /* cabeçalho em telas pequenas (fica no fim para valer sobre as regras acima) */
 @media (max-width: 400px) { .btn-header { font-size: 11.5px; padding: 8px 10px; } .header-inner .logo img { height: 22px; } }
 @media (max-width: 359px) { .btn-header { display: none; } }
+
+
+/* Comercial (seção Problema): só o vídeo, numa moldura de papel */
+.comercial { max-width: 880px; margin: 72px auto 8px; }
+.tela-video { position: relative; margin: 0; padding: 10px; background: #fff; box-shadow: var(--sombra-alta); transform: rotate(-0.6deg); }
+.video-capa, .tela-video iframe { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--marinho); overflow: hidden; }
+.video-capa img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.video-capa:hover img { transform: scale(1.03); }
+.video-capa .play { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: var(--laranja); display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: transform .2s ease; }
+.video-capa:hover .play { transform: scale(1.08); }
+.video-capa .play svg { width: 36px; height: 36px; fill: #fff; margin-left: 4px; }
+.video-capa:focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .comercial { margin-top: 48px; }
+  .tela-video { padding: 6px; }
+  .video-capa .play { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+  .video-capa .play svg { width: 28px; height: 28px; }
+}
