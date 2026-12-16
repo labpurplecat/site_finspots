@@ -12,14 +12,14 @@
 @font-face { font-family: 'Space Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/space-mono-latin-700-normal.woff2') format('woff2'); }
 
 /* Finspots · site
-   Voz: revista de finanças, sóbria, com detalhes de papel (fita, kraft, carimbo).
+   Voz: revista de finanças, sóbria e fria, com detalhes de papel (polaroid, fita, carimbo).
    Leitura: uma coisa por vez, de cima para baixo. Cada seção = título, um parágrafo, uma peça visual. */
 
 :root {
-  --marinho: #050D22;
+  --marinho: #02152E;
   --ardosia: #435270;
   --azul: #2D3A76;
-  --laranja: #F7641B;
+  --laranja: #FF5C00;
   --laranja-texto: #C2410C;
   --papel: #F6F7F9;
   --bloco: #ECEFF4;
@@ -71,11 +71,11 @@ h3 { font-size: 19px; font-weight: 800; font-style: italic; letter-spacing: -0.3
 /* papel */
 .cartao { position: relative; background: #fff; box-shadow: var(--sombra); }
 .fita { position: absolute; z-index: 3; width: 104px; height: 26px; left: 50%; top: -12px; margin-left: -52px;
-  background: rgba(232,222,198,0.78) url('../img/kraft-claro.webp') center / 160px; background-blend-mode: multiply;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.10); transform: rotate(-3deg); opacity: 0.92; }
+  background: rgba(214,222,233,0.72) url('../img/grao.webp') center / 160px; background-blend-mode: multiply;
+  box-shadow: 0 1px 2px rgba(2,21,46,0.12); transform: rotate(-3deg); opacity: 0.92; }
 .fita.dir { transform: rotate(4deg); } .fita.esq { transform: rotate(-6deg); }
-.kraft { background: #C9A27A url('../img/kraft.webp') 0 0 / 320px; }
-.kraft-claro { background: #E6D6BC url('../img/kraft-claro.webp') 0 0 / 320px; }
+/* antigo kraft: agora cinza azulado granulado (as classes ficam para não mexer no HTML) */
+.kraft, .kraft-claro, .gelo { background: linear-gradient(rgba(220,227,236,0.55), rgba(220,227,236,0.55)), #DCE3EC url('../img/grao.webp') 0 0 / 220px; background-blend-mode: normal, multiply; }
 .carimbo { display: inline-block; font-family: var(--anton); letter-spacing: 1.6px; text-transform: uppercase; color: var(--cor, var(--verde));
   border: 3px solid currentColor; box-shadow: inset 0 0 0 2.5px var(--fundo, #fff), inset 0 0 0 4px currentColor; padding: 5px 14px; font-size: 14px;
   transform: rotate(-4deg); opacity: 0.9; -webkit-mask: url('../img/carimbo_mask.png') 0 0 / 140px; mask: url('../img/carimbo_mask.png') 0 0 / 140px; line-height: 1.2; text-align: center; }
@@ -545,3 +545,71 @@ footer .base { margin-top: 40px; padding-top: 16px; border-top: 1px solid rgba(2
   .ficha-analise, .ficha-analise:nth-child(odd), .ficha-analise:nth-child(even), .legenda, .ficha-pedido { transform: none; }
   .ficha-analise { padding: 30px 22px 24px; }
 }
+
+
+/* ===== ajustes de dezembro de 2026: logo novo, menos laranja, sem kraft, faixa cinza azulada ===== */
+:root { --gelo: #DCE3EC; --gelo-texto: #A9BAD3; }
+
+/* menu encostado no botão, à direita */
+.header-inner { justify-content: flex-start; }
+.header-inner nav { margin-left: auto; margin-right: 6px; }
+@media (max-width: 960px) { .header-inner nav { margin: 0; } }
+
+/* faixa: cinza azulado claro e granulado, com estrelinhas no lugar das bolinhas */
+.faixa-oferta { background: linear-gradient(rgba(220,227,236,0.5), rgba(220,227,236,0.5)), #DCE3EC url('../img/grao.webp') 0 0 / 200px; background-blend-mode: normal, multiply; color: var(--marinho); border-top: 1px solid var(--marinho); }
+.faixa-oferta i { display: inline-block; width: 9px; height: 9px; margin: 0 18px; font-size: 0; background: var(--marinho);
+  clip-path: polygon(50% 0, 61% 31%, 93% 25%, 70% 50%, 93% 75%, 61% 69%, 50% 100%, 39% 69%, 7% 75%, 30% 50%, 7% 25%, 39% 31%); }
+
+/* laranja só no texto dos títulos e no botão principal; o resto em marinho e ardósia */
+.riscados li::before { background: var(--gelo-texto); }
+.icone.cheio, .trilha .icone.cheio { background: var(--marinho); }
+.seg-lista li { border-top-color: var(--marinho); }
+.cadeado svg { stroke: var(--gelo-texto); }
+.grupo-perg h4, .gq-titulo, .grade thead th, .guia h3 { color: var(--ardosia); }
+.tag-pacote.laranja-fundo { background: var(--marinho); color: #fff; }
+.tudo-essencial .mais { background: var(--marinho); }
+.perg-extra li span { color: var(--ardosia); }
+.sua-pergunta { border-color: var(--ardosia); background: rgba(67,82,112,0.06); }
+.sua-pergunta .tag-sua { background: var(--marinho); color: #fff; }
+.parte legend .n, .guia h2 .n, .upload::before { background: var(--marinho); }
+.parte-completo { border-top-color: var(--marinho); }
+.campo input:focus, .campo select:focus, .campo textarea:focus, .grade input:focus, #c-canal-outro-txt:focus { border-color: var(--marinho); box-shadow: 0 0 0 3px rgba(2,21,46,0.12); }
+.num-analise { color: var(--marinho); border-bottom-color: var(--marinho); }
+.legenda li { border-top-color: var(--marinho); }
+.ficha-pedido .tag-sua, .tag-req { background: var(--marinho); color: #fff; }
+
+/* papéis: branco frio no lugar do creme */
+.bilhete, .ficha-sob, .tenha-mao, .guia-regra, .ficha-pedido { background: #fff; }
+.bilhete { box-shadow: 0 6px 14px rgba(2,21,46,0.18); }
+.bilhete:nth-child(2), .bilhete:nth-child(5) { background: #EEF2F7; }
+.mural { box-shadow: inset 0 0 0 1px rgba(2,21,46,0.12), 0 10px 26px rgba(2,21,46,0.12); }
+.mesa img { box-shadow: 0 16px 32px rgba(2,21,46,0.28); }
+.ficha-sob { box-shadow: 0 14px 30px rgba(2,21,46,0.22); }
+.envio-cartao { background: #fff; }
+
+/* três pacotes */
+.pacotes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+.pacote { padding: 30px 24px 26px; }
+.pacote:nth-child(1) { transform: rotate(-0.6deg); }
+.pacote:nth-child(3) { transform: rotate(0.6deg); }
+.pacote-essencial { background: linear-gradient(rgba(236,239,244,0.55), rgba(236,239,244,0.55)), #EEF1F5 url('../img/grao.webp') 0 0 / 220px; background-blend-mode: normal, multiply; box-shadow: 0 24px 48px rgba(0,0,0,0.5); transform: translateY(-10px); }
+.pacote .tag-pacote { font-size: 14px; }
+.pacote .qtd b { font-size: 48px; }
+.pacote .para-quem { font-size: 16.5px; }
+.pacote .perg-extra li { font-size: 15px; }
+.pacote .pacote-info div { grid-template-columns: 84px 1fr; }
+/* pacotes retos e sem fita */
+.pacotes .pacote, .pacotes .pacote:nth-child(1), .pacotes .pacote:nth-child(3), .pacotes .pacote-essencial { transform: none; }
+.pacotes .fita { display: none; }
+@media (max-width: 1000px) { .pacotes { grid-template-columns: 1fr; gap: 52px; max-width: 560px; margin-left: auto; margin-right: auto; } .pacote, .pacote:nth-child(1), .pacote:nth-child(3), .pacote-essencial { transform: none; } }
+
+/* página do Mensal */
+.partes-mensal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 36px; margin-top: 48px; }
+.partes-mensal .ficha-analise h3 { margin-top: 16px; }
+.paginas-mensal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; margin-top: 52px; align-items: start; }
+.paginas-mensal figure { position: relative; margin: 0; }
+.paginas-mensal img { background: #fff; box-shadow: 0 24px 48px rgba(0,0,0,0.5); }
+.paginas-mensal figure:nth-child(1) { transform: rotate(-1.8deg); }
+.paginas-mensal figure:nth-child(2) { transform: rotate(1.6deg); margin-top: 36px; }
+.paginas-mensal figcaption { margin-top: 18px; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--claro-2); }
+@media (max-width: 900px) { .partes-mensal, .paginas-mensal { grid-template-columns: 1fr; } .paginas-mensal figure:nth-child(2) { margin-top: 0; } }

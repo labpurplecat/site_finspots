@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Formulário do Diagnóstico | Finspots</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="claude:search" content="Formulário que o cliente da Finspots preenche depois de contratar o Diagnóstico de Vendas e Finanças. Seis partes: sobre a loja, imposto e canais, gastos mês a mês numa grade de 4 meses, arquivos de vendas e anúncios, contexto e a maior dúvida, e uma parte só do pacote Completo com extratos, contas, saldo inicial e prazos. Envia para um Apps Script do Google, que guarda as respostas numa planilha e os arquivos no Drive.">
+<meta name="claude:search" content="Formulário que o cliente da Finspots preenche depois de contratar o Diagnóstico de Vendas e Finanças. Seis partes: sobre a loja e o pacote (Básico, Básico, Essencial ou Completo), imposto e canais, gastos mês a mês numa grade de 4 meses, arquivos de vendas e anúncios, contexto e a sua pergunta, e uma parte dos pacotes Essencial e Completo com extratos, contas, saldo inicial e prazos. Envia para um Apps Script do Google, que guarda as respostas numa planilha e os arquivos no Drive.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261213f">
+<link rel="stylesheet" href="assets/css/site.css?v=20261216h">
 <style>
   .envio-aviso { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px; background: rgba(5,13,34,0.55); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity .25s; }
   .envio-aviso.ativo { opacity: 1; pointer-events: auto; }
@@ -48,7 +48,8 @@
         <li>os relatórios de vendas de cada canal dos 4 meses, do jeito que a plataforma exporta (<a href="guia-exportar.html" target="_blank" rel="noopener">veja como</a>);</li>
         <li>o que você tiver com o custo dos produtos: a sua tabela de custos, a do fornecedor ou as notas de compra;</li>
         <li>os gastos da loja em cada mês (salário do dono, aluguel, sistemas, embalagem);</li>
-        <li>no pacote Completo, os extratos do banco e das carteiras dos 4 meses.</li>
+        <li>nos pacotes Essencial e Completo, os extratos do banco e das carteiras dos 4 meses;</li>
+        <li>no pacote Completo, os relatórios de anúncio de cada canal.</li>
       </ul>
       <p>Não precisa organizar nada: mande do jeito que estiver, que a gente faz o resto.</p>
     </div>
@@ -70,7 +71,8 @@
       <div class="campo">
         <span class="rotulo">Qual pacote você contratou? <i>*</i></span>
         <div class="opcoes" role="radiogroup">
-          <label class="op"><input type="radio" name="Pacote" value="Essencial" required><span>Essencial</span></label>
+          <label class="op"><input type="radio" name="Pacote" value="Básico" required><span>Básico</span></label>
+          <label class="op"><input type="radio" name="Pacote" value="Essencial"><span>Essencial</span></label>
           <label class="op"><input type="radio" name="Pacote" value="Completo"><span>Completo</span></label>
         </div>
       </div>
@@ -181,9 +183,9 @@
         <textarea name="Qual sua maior dúvida ou problema hoje? O que você espera descobrir com o diagnóstico?" rows="3"></textarea></label>
     </fieldset>
 
-    <!-- PARTE 6: só Completo -->
+    <!-- PARTE 6: Essencial e Completo -->
     <fieldset class="parte parte-completo some" id="parte-completo">
-      <legend><span class="n">6</span>Só para o pacote Completo</legend>
+      <legend><span class="n">6</span>Só para os pacotes Essencial e Completo</legend>
       <p class="intro-parte">Estes dados são para a análise do fluxo de caixa, que responde as 3 perguntas sobre o dinheiro em conta.</p>
       <div class="campo">
         <span class="rotulo">Extratos do banco e das carteiras, dos 4 meses <i>*</i></span>
@@ -219,7 +221,16 @@
 
 <footer>
   <div class="wrap">
-    <div class="base mono" style="margin-top: 0; border-top: none; padding-top: 0"><span>© 2026 Finspots</span><span>Os seus dados ficam entre você e a gente</span><span>finspots.com.br</span></div>
+    <div class="grade">
+      <div><img src="assets/img/logo_negativo.webp" alt="Finspots" width="140" height="32"><p>Análise de dados para lojas online. O financeiro e as vendas da sua loja em respostas.</p><p class="mono" style="color: #A9BAD3">Entregamos respostas, não planilhas.</p><p class="responsavel">Responsável: Alessandra Santos<br>Atendimento: <a href="https://wa.me/5562996653913" target="_blank" rel="noopener">(62) 99665-3913</a></p>
+        <div class="redes">
+          <a href="https://wa.me/5562996653913" target="_blank" rel="noopener" aria-label="Fale com a Finspots no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.6-.2 1.2z"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Serviços</h4><ul><li><a href="index.html#como-funciona">Como funciona</a></li><li><a href="index.html#pacotes">Pacotes</a></li><li><a href="index.html#exemplo">Exemplo</a></li><li><a href="mensal.html">Mensal</a></li></ul></div>
+      <div><h4>Finspots</h4><ul><li><a href="index.html#sobre">Sobre</a></li><li><a href="https://wa.me/5562996653913" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="privacidade.html">Política de privacidade</a></li></ul></div>
+    </div>
+    <div class="base mono"><span>© 2026 Finspots</span><span>As análises não substituem serviços contábeis ou fiscais</span><span>finspots.com.br</span></div>
   </div>
 </footer>
 
@@ -292,7 +303,7 @@
   $("c-mes").addEventListener("change", montaGrade); $("c-ano").addEventListener("change", function () { mesesValidos(); montaGrade(); });
 
   // pacote
-  f.querySelectorAll("input[name='Pacote']").forEach(function (r) { r.addEventListener("change", function () { mostra($("parte-completo"), r.value === "Completo" && r.checked); }); });
+  f.querySelectorAll("input[name='Pacote']").forEach(function (r) { r.addEventListener("change", function () { mostra($("parte-completo"), r.value !== "Básico" && r.checked); }); });
   mostra($("parte-completo"), false);
   // regime
   function regime() { var v = $("c-regime").value; mostra($("b-aliquota"), v === "Simples Nacional" || v === "Lucro Presumido" || v === "Lucro Real"); mostra($("b-das"), v === "MEI"); }
@@ -377,7 +388,7 @@
       if (!temCompra) falta.push("quanto você gastou com mercadoria em cada mês (parte 3)");
     } else if (!$("f-custos").files.length) falta.push("o que você tiver com o custo dos produtos (ou marque que não tem)");
     if (anun && anun.value === "Sim" && !$("f-anuncios").files.length) falta.push("os relatórios de anúncios");
-    if (pac && pac.value === "Completo") {
+    if (pac && pac.value !== "Básico") {
       if (!$("f-extratos").files.length) falta.push("os extratos");
       if (!$("c-contas").value.trim()) falta.push("quais contas você mandou");
       if (!$("c-pmp").value.trim()) falta.push("o prazo para pagar o fornecedor");
@@ -414,7 +425,7 @@
       el.className = "envio-aviso";
       el.setAttribute("role", "status");
       el.setAttribute("aria-live", "polite");
-      el.innerHTML = '<div class="envio-cartao kraft-claro"><span class="fita"></span><div class="envio-icone" id="envio-icone"></div><h2 id="envio-titulo"></h2><p id="envio-texto"></p></div>';
+      el.innerHTML = '<div class="envio-cartao gelo"><span class="fita"></span><div class="envio-icone" id="envio-icone"></div><h2 id="envio-titulo"></h2><p id="envio-texto"></p></div>';
       document.body.appendChild(el);
     }
     if (estado === "fechar") { el.classList.remove("ativo"); return; }

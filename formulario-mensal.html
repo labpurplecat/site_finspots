@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulário do Mensal | Finspots</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="Formulário que o cliente do acompanhamento Mensal da Finspots preenche todo mês, com os dados de um mês fechado: pacote, mês, imposto e canais, gastos do mês, arquivos de vendas, custos e anúncios, o que aconteceu no mês e como foi o plano do mês passado, e extratos nos pacotes Essencial e Completo. Envia para o mesmo Apps Script do Diagnóstico, com o campo Formulário igual a Mensal.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=20261216h">
+<style>
+  .envio-aviso { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px; background: rgba(5,13,34,0.55); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .envio-aviso.ativo { opacity: 1; pointer-events: auto; }
+  .envio-cartao { position: relative; max-width: 420px; width: 100%; padding: 36px 30px 30px; text-align: center; color: var(--marinho); box-shadow: 0 24px 48px rgba(0,0,0,0.35); transform: rotate(-0.6deg); }
+  .envio-cartao h2 { font-size: 26px; line-height: 1.2; margin-top: 16px; }
+  .envio-cartao p { margin-top: 10px; font-size: 15px; line-height: 1.5; }
+  .envio-icone { width: 64px; height: 64px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; }
+  .envio-roda { width: 56px; height: 56px; border-radius: 50%; border: 5px solid rgba(5,13,34,0.15); border-top-color: var(--laranja); animation: envio-gira .9s linear infinite; }
+  .envio-ok { background: #17804A; color: #fff; font-size: 34px; font-weight: 800; animation: envio-pula .45s ease-out; }
+  @keyframes envio-gira { to { transform: rotate(360deg); } }
+  @keyframes envio-pula { 0% { transform: scale(.4); } 70% { transform: scale(1.12); } 100% { transform: scale(1); } }
+  button.enviando { background: var(--marinho) !important; color: #fff !important; cursor: wait; }
+  button.enviado { background: #17804A !important; color: #fff !important; }
+</style>
+</head>
+<body class="pagina-form">
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo" aria-label="Finspots, início"><img src="assets/img/logo_positivo.webp" alt="Finspots" width="141" height="32"></a>
+    <a class="btn btn-secundario btn-header" href="https://wa.me/5562996653913?text=Oi%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20formul%C3%A1rio%20do%20Mensal." target="_blank" rel="noopener">Dúvida? Fale com a gente</a>
+  </div>
+</header>
+
+<main>
+<section class="form-topo quadriculado">
+  <div class="wrap form-wrap">
+    <h1>Formulário do Mensal</h1>
+    <p class="lead">Todo mês, logo depois que ele fecha. Com estas respostas, a gente compara o mês com o anterior e acompanha o plano. Leva cerca de 10 minutos.</p>
+    <div class="tenha-mao">
+      <span class="fita"></span>
+      <b>Tenha à mão:</b>
+      <ul>
+        <li>os relatórios de vendas de cada canal do mês, do jeito que a plataforma exporta (<a href="guia-exportar.html" target="_blank" rel="noopener">veja como</a>);</li>
+        <li>a tabela de custos atualizada (ou as notas de compra do mês);</li>
+        <li>os gastos da loja no mês (salário do dono, aluguel, sistemas, embalagem);</li>
+        <li>nos pacotes Essencial e Completo, os extratos do banco e das carteiras do mês;</li>
+        <li>no pacote Completo, os relatórios de anúncio de cada canal.</li>
+      </ul>
+      <p>Não precisa organizar nada: mande do jeito que estiver, que a gente faz o resto.</p>
+    </div>
+  </div>
+</section>
+
+<section class="form-corpo">
+  <div class="wrap form-wrap">
+  <form id="form" action="https://script.google.com/macros/s/AKfycbyIjo86B3ZhrhUD2ViWpwalKcQS2ayoFez2tldKtpSfTJmV8Yazib6NxAJRjaaze5R6/exec" method="POST" enctype="multipart/form-data" novalidate>
+    <input type="hidden" name="_subject" id="h-assunto" value="Formulário do Mensal">
+    <input type="text" name="_honey" class="mel" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="Formulário" value="Mensal">
+    <input type="hidden" name="Mês analisado" id="h-periodo">
+    <input type="hidden" name="Principais canais de venda" id="h-canais">
+
+    <!-- PARTE 1 -->
+    <fieldset class="parte">
+      <legend><span class="n">1</span>Sobre a loja</legend>
+      <div class="campo">
+        <span class="rotulo">Qual é o seu pacote? <i>*</i></span>
+        <span class="ajuda">O mesmo do seu Diagnóstico.</span>
+        <div class="opcoes" role="radiogroup">
+          <label class="op"><input type="radio" name="Pacote" value="Básico" required><span>Básico</span></label>
+          <label class="op"><input type="radio" name="Pacote" value="Essencial"><span>Essencial</span></label>
+          <label class="op"><input type="radio" name="Pacote" value="Completo"><span>Completo</span></label>
+        </div>
+      </div>
+      <div class="duas">
+        <label class="campo"><span class="rotulo">Nome da loja <i>*</i></span><input type="text" name="Nome da loja" id="c-loja" required></label>
+        <label class="campo"><span class="rotulo">Seu nome <i>*</i></span><input type="text" name="Responsável" required></label>
+      </div>
+      <div class="duas">
+        <label class="campo"><span class="rotulo">WhatsApp <i>*</i></span><input type="tel" name="WhatsApp" placeholder="(00) 00000-0000" required></label>
+        <label class="campo"><span class="rotulo">E-mail <i>*</i></span><input type="email" name="email" required></label>
+      </div>
+      <label class="campo"><span class="rotulo">O que a loja vende? <i>*</i></span><input type="text" name="Segmento" placeholder="Ex.: utilidades para casa" required></label>
+      <div class="campo">
+        <span class="rotulo">Qual é o mês desta ficha? <i>*</i></span>
+        <span class="ajuda">Um mês completo, já fechado.</span>
+        <div class="duas estreita">
+          <select id="c-mes" required aria-label="Mês"><option value="">Mês</option></select>
+          <select id="c-ano" required aria-label="Ano"></select>
+        </div>
+        <span class="periodo-txt" id="periodo-txt"></span>
+      </div>
+    </fieldset>
+
+    <!-- PARTE 2 -->
+    <fieldset class="parte">
+      <legend><span class="n">2</span>Imposto e canais</legend>
+      <label class="campo"><span class="rotulo">Qual é o regime tributário da loja? <i>*</i></span>
+        <select name="Regime tributário" id="c-regime" required>
+          <option value="">Escolha</option><option>MEI</option><option>Simples Nacional</option><option>Lucro Presumido</option><option>Lucro Real</option><option>Não sei</option>
+        </select>
+      </label>
+      <label class="campo some" id="b-aliquota"><span class="rotulo">Qual a alíquota de imposto sobre as vendas?</span>
+        <span class="ajuda">Se não souber, deixe em branco: a gente confere com você.</span>
+        <span class="com-sufixo"><input type="text" inputmode="decimal" name="Alíquota de imposto (se souber)" placeholder="Ex.: 6"><b>%</b></span>
+      </label>
+      <label class="campo some" id="b-das"><span class="rotulo">Quanto você paga de DAS por mês? <i>*</i></span>
+        <span class="com-prefixo"><b>R$</b><input type="text" inputmode="decimal" name="Valor do DAS por mês" id="c-das" placeholder="0,00"></span>
+      </label>
+      <div class="campo">
+        <span class="rotulo">Em quais canais a loja vende? <i>*</i></span>
+        <div class="opcoes" id="canais">
+          <label class="op"><input type="checkbox" value="Mercado Livre"><span>Mercado Livre</span></label>
+          <label class="op"><input type="checkbox" value="Shopee"><span>Shopee</span></label>
+          <label class="op"><input type="checkbox" value="Amazon"><span>Amazon</span></label>
+          <label class="op"><input type="checkbox" value="Magalu"><span>Magalu</span></label>
+          <label class="op"><input type="checkbox" value="Shein"><span>Shein</span></label>
+          <label class="op"><input type="checkbox" value="TikTok Shop"><span>TikTok Shop</span></label>
+          <label class="op"><input type="checkbox" value="Site próprio"><span>Site próprio</span></label>
+          <label class="op"><input type="checkbox" value="Instagram ou WhatsApp"><span>Instagram ou WhatsApp</span></label>
+          <label class="op"><input type="checkbox" value="Loja física"><span>Loja física</span></label>
+          <label class="op"><input type="checkbox" value="Outro" id="c-canal-outro"><span>Outro</span></label>
+        </div>
+        <input type="text" class="some" id="c-canal-outro-txt" placeholder="Qual?" aria-label="Outro canal">
+      </div>
+      <div class="campo">
+        <span class="rotulo">Você anuncia dentro desses canais (Mercado Ads, Shopee Ads e parecidos)? <i>*</i></span>
+        <div class="opcoes">
+          <label class="op"><input type="radio" name="Investe em anúncios" value="Sim" required><span>Sim</span></label>
+          <label class="op"><input type="radio" name="Investe em anúncios" value="Não"><span>Não</span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- PARTE 3 -->
+    <fieldset class="parte">
+      <legend><span class="n">3</span>Gastos do mês</legend>
+      <p class="intro-parte">Digite o valor do mês. Em branco conta como zero.</p>
+      <div class="grade-aviso" id="grade-aviso">Escolha o mês na parte 1 para a tabela aparecer.</div>
+      <div class="grade-rolagem"><table class="grade" id="grade" hidden></table></div>
+      <label class="campo" style="margin-top: 22px"><span class="rotulo">Algum gasto grande ficou de fora?</span><textarea name="Algum gasto grande ficou de fora?" rows="2" placeholder="Ex.: compra de uma máquina"></textarea></label>
+    </fieldset>
+
+    <!-- PARTE 4 -->
+    <fieldset class="parte">
+      <legend><span class="n">4</span>Arquivos</legend>
+      <div class="campo">
+        <span class="rotulo">Relatório de vendas de cada canal, do mês <i>*</i></span>
+        <span class="ajuda">Do jeito que a plataforma exporta (CSV ou Excel). Pode mandar mais de um arquivo.</span>
+        <a class="como-exportar" href="guia-exportar.html" target="_blank" rel="noopener">Como exportar os relatórios? Veja o passo a passo →</a>
+        <label class="upload"><input type="file" name="Vendas" id="f-vendas" multiple accept=".csv,.xlsx,.xls,.ods" required><span class="up-txt">Escolher arquivos</span></label>
+      </div>
+      <div class="campo">
+        <span class="rotulo">Quanto você paga na mercadoria <i>*</i></span>
+        <span class="ajuda">Mande a tabela atualizada todo mês, mesmo que nada tenha mudado: é ela que diz o lucro de cada produto.</span>
+        <span class="ajuda">Mande o que tiver, do jeito que estiver: a sua tabela de custos, a exportação do seu sistema (Bling, Tiny e parecidos), a tabela de preços do fornecedor ou os XML das notas fiscais de compra dos últimos 6 meses (o contador costuma ter). Pode ser mais de um arquivo, e .zip também.</span>
+        <a class="como-exportar" href="guia-exportar.html#custos" target="_blank" rel="noopener">Onde conseguir esses dados? →</a>
+        <label class="upload"><input type="file" name="Custos" id="f-custos" multiple accept=".xlsx,.xls,.ods,.csv,.xml,.zip,.pdf"><span class="up-txt">Escolher arquivos</span></label>
+        <label class="aceite claro"><input type="checkbox" id="c-sem-custos"><span>Não tenho nenhum registro de custo</span></label>
+      </div>
+      <div class="campo some" id="b-sem-custos">
+        <span class="rotulo">Então, quanto você gastou com mercadoria no mês? <i>*</i></span>
+        <span class="ajuda">O total pago aos fornecedores no mês. Preencha na tabela de gastos da parte 3, na linha "Compras de mercadoria".</span>
+      </div>
+      <div class="campo some" id="b-anuncios">
+        <span class="rotulo">Relatório de anúncios de cada canal, do mês <i>*</i></span>
+        <label class="upload"><input type="file" name="Anuncios" id="f-anuncios" multiple accept=".csv,.xlsx,.xls,.ods,.pdf"><span class="up-txt">Escolher arquivos</span></label>
+      </div>
+      <p class="limite" id="limite">Os arquivos somados podem ter até 10 MB. Se passar disso, mande o que couber e a gente pede o resto pelo WhatsApp.</p>
+    </fieldset>
+
+    <!-- PARTE 5 -->
+    <fieldset class="parte">
+      <legend><span class="n">5</span>O mês e o plano</legend>
+      <label class="campo"><span class="rotulo">Aconteceu algo diferente no mês?</span>
+        <span class="ajuda">Promoção, falta de estoque, mudança de preço, conta suspensa, troca de fornecedor.</span>
+        <textarea name="O que aconteceu no mês" rows="3"></textarea></label>
+      <label class="campo"><span class="rotulo">Como foi o plano do mês passado?</span>
+        <span class="ajuda">Para cada ação combinada: foi feita, feita em parte ou não deu? Se quiser, conte o porquê.</span>
+        <textarea name="Como foi o plano do mês passado" rows="4"></textarea></label>
+    </fieldset>
+
+    <!-- PARTE 6: Essencial e Completo -->
+    <fieldset class="parte parte-completo some" id="parte-completo">
+      <legend><span class="n">6</span>Só para os pacotes Essencial e Completo</legend>
+      <p class="intro-parte">Estes dados são para a análise do fluxo de caixa, que responde as 3 perguntas sobre o dinheiro em conta.</p>
+      <div class="campo">
+        <span class="rotulo">Extratos do banco e das carteiras, do mês <i>*</i></span>
+        <span class="ajuda">De todas as contas por onde passa o dinheiro da loja, como banco e Mercado Pago. OFX, CSV ou Excel.</span>
+        <a class="como-exportar" href="guia-exportar.html#extratos" target="_blank" rel="noopener">Como baixar os extratos? →</a>
+        <label class="upload"><input type="file" name="Extratos" id="f-extratos" multiple accept=".ofx,.csv,.xlsx,.xls,.ods"><span class="up-txt">Escolher arquivos</span></label>
+      </div>
+      <label class="campo"><span class="rotulo">Quais contas você mandou? <i>*</i></span><input type="text" name="Contas analisadas" id="c-contas" placeholder="Ex.: Banco Inter e Mercado Pago"></label>
+      <label class="campo"><span class="rotulo">Quanto tinha nessas contas no primeiro dia do mês?</span>
+        <span class="ajuda">Somando todas. Só se o extrato não mostrar o saldo.</span>
+        <span class="com-prefixo"><b>R$</b><input type="text" inputmode="decimal" name="Saldo inicial" placeholder="0,00"></span>
+      </label>
+      <label class="campo"><span class="rotulo">Em quantos dias, em média, você paga o fornecedor depois da compra? <i>*</i></span>
+        <span class="ajuda">0 se paga à vista.</span>
+        <span class="com-sufixo"><input type="text" inputmode="numeric" name="Em quantos dias, em média, você paga o fornecedor depois da compra?" id="c-pmp"><b>dias</b></span>
+      </label>
+      <div class="campo">
+        <span class="rotulo">Em quantos dias cada canal libera o dinheiro da venda?</span>
+        <span class="ajuda">Se não souber, deixe em branco.</span>
+        <div class="repasses" id="repasses"><span class="ajuda">Marque os canais na parte 2.</span></div>
+      </div>
+    </fieldset>
+
+    <div class="enviar">
+      <label class="aceite"><input type="checkbox" name="Aceite da Política de privacidade" value="Sim" required><span>Li e concordo com a <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a>.</span></label>
+      <p class="erro" id="erro" role="alert" hidden></p>
+      <button class="btn btn-primario" type="submit">Enviar respostas <span aria-hidden="true">→</span></button>
+    </div>
+  </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="grade">
+      <div><img src="assets/img/logo_negativo.webp" alt="Finspots" width="140" height="32"><p>Análise de dados para lojas online. O financeiro e as vendas da sua loja em respostas.</p><p class="mono" style="color: #A9BAD3">Entregamos respostas, não planilhas.</p><p class="responsavel">Responsável: Alessandra Santos<br>Atendimento: <a href="https://wa.me/5562996653913" target="_blank" rel="noopener">(62) 99665-3913</a></p>
+        <div class="redes">
+          <a href="https://wa.me/5562996653913" target="_blank" rel="noopener" aria-label="Fale com a Finspots no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.6-.2 1.2z"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Serviços</h4><ul><li><a href="index.html#como-funciona">Como funciona</a></li><li><a href="index.html#pacotes">Pacotes</a></li><li><a href="index.html#exemplo">Exemplo</a></li><li><a href="mensal.html">Mensal</a></li></ul></div>
+      <div><h4>Finspots</h4><ul><li><a href="index.html#sobre">Sobre</a></li><li><a href="https://wa.me/5562996653913" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="privacidade.html">Política de privacidade</a></li></ul></div>
+    </div>
+    <div class="base mono"><span>© 2026 Finspots</span><span>As análises não substituem serviços contábeis ou fiscais</span><span>finspots.com.br</span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+  var ABREV = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+  // linhas da grade: [rótulo na tela, nome que a máquina lê, explicação]
+  var GASTOS = [
+    ["Salário do dono", "Pró-labore", "O que você tira por mês para viver", true],
+    ["Funcionários", "Folha", "Salários e encargos"],
+    ["Aluguel", "Aluguel", "Aluguel e condomínio do espaço"],
+    ["Sistemas e assinaturas", "Sistemas", "ERP, nota fiscal, ferramentas"],
+    ["Contabilidade", "Contabilidade", "Honorários do contador"],
+    ["Outras despesas fixas", "Despesas administrativas e operacionais", "Internet, luz, telefone"],
+    ["Embalagem de envio", "Embalagem de envio", "Caixas, fita, etiquetas"],
+    ["Frete pago por fora", "Fretes", "Só o que não vem cobrado pelo canal"],
+    ["Anúncio fora dos canais", "MARCA", "Meta, Google, influenciadores"],
+    ["Compras de mercadoria", "Compras de mercadoria", "Total pago aos fornecedores", false, true]
+  ];
+  var f = document.getElementById("form");
+  var $ = function (id) { return document.getElementById(id); };
+  var mostra = function (el, sim) { el.classList.toggle("some", !sim); el.querySelectorAll("input,select,textarea").forEach(function (i) { i.disabled = !sim; }); };
+
+  // meses
+  var hoje = new Date();
+  MESES.forEach(function (m, i) { var o = document.createElement("option"); o.value = i; o.textContent = m; $("c-mes").appendChild(o); });
+  [hoje.getFullYear() - 1, hoje.getFullYear()].forEach(function (a) { var o = document.createElement("option"); o.value = a; o.textContent = a; $("c-ano").appendChild(o); });
+  // o mês da ficha precisa estar fechado: vai até o mês anterior ao atual
+  var limite = hoje.getFullYear() * 12 + hoje.getMonth() - 1;
+  $("c-ano").value = Math.floor(limite / 12) >= hoje.getFullYear() ? hoje.getFullYear() : hoje.getFullYear() - 1;
+  function mesesValidos() {
+    var a = +$("c-ano").value;
+    $("c-mes").querySelectorAll("option").forEach(function (o) {
+      if (o.value === "") return;
+      var fora = a * 12 + (+o.value) > limite;
+      o.disabled = fora; o.hidden = fora;
+      if (fora && o.selected) $("c-mes").value = "";
+    });
+  }
+  mesesValidos();
+  function meses() {
+    if ($("c-mes").value === "") return null;
+    var m = +$("c-mes").value, a = +$("c-ano").value, out = [];
+    for (var k = 0; k < 1; k++) { out.push([m, a]); m++; if (m > 11) { m = 0; a++; } }
+    return out;
+  }
+  var guardado = {};
+  function montaGrade() {
+    var ms = meses(), g = $("grade");
+    g.querySelectorAll("input").forEach(function (i) { guardado[i.dataset.linha + "|" + i.dataset.col] = i.value; });
+    if (!ms) { g.hidden = true; $("grade-aviso").hidden = false; $("periodo-txt").textContent = ""; $("h-periodo").value = ""; return; }
+    var ini = ms[0];
+    var txt = MESES[ini[0]] + " de " + ini[1];
+    $("periodo-txt").textContent = txt; $("h-periodo").value = txt;
+    var h = "<thead><tr><th>Gasto</th>" + ms.map(function (x) { return "<th>" + ABREV[x[0]] + "/" + String(x[1]).slice(2) + "</th>"; }).join("") + "</tr></thead><tbody>";
+    GASTOS.forEach(function (gs, li) {
+      var semc = $("c-sem-custos").checked;
+      h += "<tr" + (gs[4] ? " class='linha-compras" + (semc ? "" : " some") + "'" : "") + "><th scope='row'>" + gs[0] + (gs[3] || gs[4] ? " <i>*</i>" : "") + "<small>" + gs[2] + "</small></th>";
+      ms.forEach(function (x, ci) {
+        var rot = ABREV[x[0]] + "/" + x[1];
+        var nome = gs[1] === "MARCA" ? "Outro · Investimento · " + rot : rot + " · " + gs[1];
+        h += "<td><input type='text' inputmode='decimal'" + (gs[4] && !semc ? " disabled" : "") + " name='" + nome + "' data-linha='" + li + "' data-col='" + ci + "' aria-label='" + gs[0] + ", " + MESES[x[0]] + "' placeholder='R$ 0'></td>";
+      });
+      h += "</tr>";
+    });
+    g.innerHTML = h + "</tbody>"; g.hidden = false; $("grade-aviso").hidden = true;
+    g.querySelectorAll("input").forEach(function (i) { var v = guardado[i.dataset.linha + "|" + i.dataset.col]; if (v) i.value = v; });
+  }
+  $("c-mes").addEventListener("change", montaGrade); $("c-ano").addEventListener("change", function () { mesesValidos(); montaGrade(); });
+
+  // pacote
+  f.querySelectorAll("input[name='Pacote']").forEach(function (r) { r.addEventListener("change", function () { mostra($("parte-completo"), r.value !== "Básico" && r.checked); }); });
+  mostra($("parte-completo"), false);
+  // regime
+  function regime() { var v = $("c-regime").value; mostra($("b-aliquota"), v === "Simples Nacional" || v === "Lucro Presumido" || v === "Lucro Real"); mostra($("b-das"), v === "MEI"); }
+  $("c-regime").addEventListener("change", regime); regime();
+  // anúncios
+  f.querySelectorAll("input[name='Investe em anúncios']").forEach(function (r) { r.addEventListener("change", function () { mostra($("b-anuncios"), r.value === "Sim" && r.checked); }); });
+  mostra($("b-anuncios"), false);
+  // canais + repasses
+  function canais() {
+    var lista = [];
+    $("canais").querySelectorAll("input:checked").forEach(function (c) { lista.push(c.value === "Outro" ? ($("c-canal-outro-txt").value.trim() || "Outro") : c.value); });
+    $("c-canal-outro-txt").classList.toggle("some", !$("c-canal-outro").checked);
+    $("h-canais").value = lista.join(", ");
+    var rep = $("repasses"), velhos = {};
+    rep.querySelectorAll("input").forEach(function (i) { velhos[i.dataset.canal] = i.value; });
+    rep.innerHTML = lista.length ? "" : "<span class='ajuda'>Marque os canais na parte 2.</span>";
+    lista.forEach(function (c) {
+      var l = document.createElement("label"); l.className = "rep";
+      var nomeCanal = document.createElement("span"); nomeCanal.textContent = c;
+      var caixa = document.createElement("span"); caixa.className = "com-sufixo";
+      var inp = document.createElement("input"); inp.type = "text"; inp.inputMode = "numeric"; inp.dataset.canal = c; inp.name = "Repasse · " + c;
+      var dias = document.createElement("b"); dias.textContent = "dias";
+      caixa.appendChild(inp); caixa.appendChild(dias); l.appendChild(nomeCanal); l.appendChild(caixa);
+      rep.appendChild(l); if (velhos[c]) inp.value = velhos[c];
+    });
+    if ($("parte-completo").classList.contains("some")) rep.querySelectorAll("input").forEach(function (i) { i.disabled = true; });
+  }
+  $("canais").addEventListener("change", canais); $("c-canal-outro-txt").addEventListener("input", canais);
+  f.querySelectorAll("input[name='Pacote']").forEach(function (r) { r.addEventListener("change", canais); });
+  // sem registro de custo: aparece a linha de compras na grade
+  function semCustos() {
+    var sem = $("c-sem-custos").checked;
+    $("b-sem-custos").classList.toggle("some", !sem);
+    document.querySelectorAll(".linha-compras").forEach(function (tr) { tr.classList.toggle("some", !sem); tr.querySelectorAll("input").forEach(function (i) { i.disabled = !sem; }); });
+  }
+  $("c-sem-custos").addEventListener("change", semCustos);
+  // arquivos: nome e tamanho
+  var LIM = 10 * 1024 * 1024;
+  function arquivos() {
+    var tot = 0;
+    f.querySelectorAll("input[type=file]").forEach(function (i) {
+      var n = i.files ? i.files.length : 0, s = 0;
+      for (var k = 0; k < n; k++) s += i.files[k].size;
+      if (!i.disabled) tot += s;
+      i.parentNode.querySelector(".up-txt").textContent = n ? (n === 1 ? i.files[0].name : n + " arquivos") + " · " + (s / 1048576).toFixed(1).replace(".", ",") + " MB" : "Escolher arquivos";
+      i.parentNode.classList.toggle("cheio", n > 0);
+    });
+    $("limite").classList.toggle("passou", tot > LIM);
+    $("limite").textContent = tot > LIM
+      ? "Os arquivos somam " + (tot / 1048576).toFixed(1).replace(".", ",") + " MB e o limite é 10 MB. Tire alguns e mande o resto pelo WhatsApp depois do envio."
+      : "Os arquivos somados podem ter até 10 MB. Se passar disso, mande o que couber e a gente pede o resto pelo WhatsApp.";
+    return tot;
+  }
+  f.addEventListener("change", function (e) { if (e.target.type === "file") arquivos(); });
+
+  // envio
+  f.addEventListener("submit", function (e) {
+    var falta = [];
+    canais();
+    var pac = f.querySelector("input[name='Pacote']:checked");
+    if (!pac) falta.push("o pacote");
+    [["c-loja", "o nome da loja"]].forEach(function (x) { if (!$(x[0]).value.trim()) falta.push(x[1]); });
+    if (!f.querySelector("input[name='Responsável']").value.trim()) falta.push("o seu nome");
+    if (!f.querySelector("input[name='WhatsApp']").value.trim()) falta.push("o WhatsApp");
+    if (!f.querySelector("input[name='email']").checkValidity() || !f.querySelector("input[name='email']").value) falta.push("um e-mail válido");
+    if (!f.querySelector("input[name='Segmento']").value.trim()) falta.push("o que a loja vende");
+    var ms0 = meses();
+    if (!ms0) falta.push("o mês da ficha");
+    else if (ms0[0][1] * 12 + ms0[0][0] > limite) falta.push("um mês que já terminou");
+    if (!$("c-regime").value) falta.push("o regime tributário");
+    if ($("c-regime").value === "MEI" && !$("c-das").value.trim()) falta.push("o valor do DAS");
+    if (!$("h-canais").value) falta.push("os canais de venda");
+    var anun = f.querySelector("input[name='Investe em anúncios']:checked");
+    if (!anun) falta.push("se você anuncia nos canais");
+    var sal = f.querySelectorAll("#grade input[data-linha='0']"), temSal = false;
+    sal.forEach(function (i) { if (i.value.trim()) temSal = true; });
+    if (!temSal) falta.push("o salário do dono na parte 3 (se não tira nada, digite 0)");
+    if (!$("f-vendas").files.length) falta.push("os relatórios de vendas");
+    if ($("c-sem-custos").checked) {
+      var temCompra = false;
+      document.querySelectorAll(".linha-compras input").forEach(function (i) { if (i.value.trim()) temCompra = true; });
+      if (!temCompra) falta.push("quanto você gastou com mercadoria no mês (parte 3)");
+    } else if (!$("f-custos").files.length) falta.push("o que você tiver com o custo dos produtos (ou marque que não tem)");
+    if (anun && anun.value === "Sim" && !$("f-anuncios").files.length) falta.push("os relatórios de anúncios");
+    if (pac && pac.value !== "Básico") {
+      if (!$("f-extratos").files.length) falta.push("os extratos");
+      if (!$("c-contas").value.trim()) falta.push("quais contas você mandou");
+      if (!$("c-pmp").value.trim()) falta.push("o prazo para pagar o fornecedor");
+    }
+    if (!f.querySelector("input[name='Aceite da Política de privacidade']").checked) falta.push("o aceite da Política de privacidade");
+    if (arquivos() > LIM) falta.push("arquivos com até 10 MB somados");
+    if (falta.length) {
+      e.preventDefault();
+      $("erro").hidden = false;
+      $("erro").textContent = "Falta preencher: " + falta.join("; ") + ".";
+      $("erro").scrollIntoView({ block: "center" });
+      return;
+    }
+    $("h-assunto").value = "Formulário do Mensal · " + $("c-loja").value.trim() + " · " + pac.value;
+    e.preventDefault();
+    enviar();
+  });
+
+  // envio para o Apps Script (planilha + Drive + e-mail)
+  var URL_ENVIO = "https://script.google.com/macros/s/AKfycbyIjo86B3ZhrhUD2ViWpwalKcQS2ayoFez2tldKtpSfTJmV8Yazib6NxAJRjaaze5R6/exec";
+  function base64(arq) {
+    return new Promise(function (ok, falha) {
+      var r = new FileReader();
+      r.onload = function () { ok(String(r.result).split(",")[1] || ""); };
+      r.onerror = falha;
+      r.readAsDataURL(arq);
+    });
+  }
+  function aviso(estado) {
+    var el = $("envio-aviso");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "envio-aviso";
+      el.className = "envio-aviso";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      el.innerHTML = '<div class="envio-cartao gelo"><span class="fita"></span><div class="envio-icone" id="envio-icone"></div><h2 id="envio-titulo"></h2><p id="envio-texto"></p></div>';
+      document.body.appendChild(el);
+    }
+    if (estado === "fechar") { el.classList.remove("ativo"); return; }
+    if (estado === "enviando") {
+      $("envio-icone").className = "envio-icone";
+      $("envio-icone").innerHTML = '<div class="envio-roda"></div>';
+      $("envio-titulo").textContent = "Enviando suas informações…";
+      $("envio-texto").textContent = "Isso pode levar até um minuto, por causa dos arquivos. Não feche esta página.";
+    } else {
+      $("envio-icone").className = "envio-icone envio-ok";
+      $("envio-icone").textContent = "✓";
+      $("envio-titulo").textContent = "Enviado com sucesso! 🎉";
+      $("envio-texto").textContent = "Recebemos tudo. Só um instante…";
+    }
+    el.classList.add("ativo");
+  }
+  function enviar() {
+    var botao = f.querySelector("button[type='submit']");
+    var textoBotao = botao.innerHTML;
+    botao.disabled = true;
+    botao.classList.add("enviando");
+    botao.textContent = "Enviando…";
+    $("erro").hidden = true;
+    aviso("enviando");
+    var campos = [], esperas = [];
+    new FormData(f).forEach(function (valor, nome) {
+      if (typeof valor !== "string") {
+        if (valor.name) esperas.push(base64(valor).then(function (b) {
+          return { campo: nome, nome: valor.name, tipo: valor.type, base64: b };
+        }));
+      } else {
+        campos.push([nome, valor]);
+      }
+    });
+    Promise.all(esperas).then(function (arquivos) {
+      return fetch(URL_ENVIO, { method: "POST", body: JSON.stringify({ campos: campos, arquivos: arquivos }) });
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      if (!res.ok) throw new Error(res.erro || "erro no envio");
+      botao.classList.remove("enviando");
+      botao.classList.add("enviado");
+      botao.textContent = "Enviado ✓";
+      aviso("ok");
+      setTimeout(function () { window.location.href = "formulario-enviado.html"; }, 1800);
+    }).catch(function () {
+      aviso("fechar");
+      botao.disabled = false;
+      botao.classList.remove("enviando");
+      botao.innerHTML = textoBotao;
+      $("erro").hidden = false;
+      $("erro").textContent = "Não conseguimos enviar agora. Tente de novo em alguns minutos ou fale com a gente pelo WhatsApp.";
+      $("erro").scrollIntoView({ block: "center" });
+    });
+  }
+})();
+</script>
+</body>
+</html>
