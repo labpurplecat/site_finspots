@@ -613,3 +613,29 @@ footer .base { margin-top: 40px; padding-top: 16px; border-top: 1px solid rgba(2
 .paginas-mensal figure:nth-child(2) { transform: rotate(1.6deg); margin-top: 36px; }
 .paginas-mensal figcaption { margin-top: 18px; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--claro-2); }
 @media (max-width: 900px) { .partes-mensal, .paginas-mensal { grid-template-columns: 1fr; } .paginas-mensal figure:nth-child(2) { margin-top: 0; } }
+
+/* ===== faixa no topo, fita adesiva nova e cinza mais escuro ===== */
+:root { --cinza-mural: #8B97AA; }
+
+/* faixa: primeira coisa da página, azul ardósia com texto branco */
+.faixa-oferta { background: var(--ardosia); color: #fff; border-top: none; }
+.faixa-oferta span { padding: 5px 0; }
+.faixa-oferta i { background: #fff; opacity: 0.75; }
+
+/* fita adesiva: translúcida, pontas serrilhadas, brilho e vincos leves */
+.fita { width: 112px; height: 28px; margin-left: -56px; top: -14px; background: none; box-shadow: none; opacity: 1; filter: drop-shadow(0 1px 1.5px rgba(2,21,46,0.28)); }
+.fita::before { content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.42) 0, rgba(255,255,255,0.10) 22%, rgba(255,255,255,0) 60%, rgba(2,21,46,0.10) 100%),
+    linear-gradient(97deg, transparent 17%, rgba(255,255,255,0.34) 18%, transparent 21%, transparent 62%, rgba(2,21,46,0.09) 63%, rgba(255,255,255,0.26) 64.5%, transparent 68%),
+    rgba(176,192,214,0.80);
+  clip-path: polygon(0 0%, 4px 6.25%, 0 12.5%, 4px 18.75%, 0 25%, 4px 31.25%, 0 37.5%, 4px 43.75%, 0 50%, 4px 56.25%, 0 62.5%, 4px 68.75%, 0 75%, 4px 81.25%, 0 87.5%, 4px 93.75%, 0 100%, 100% 100%, calc(100% - 4px) 93.75%, 100% 87.5%, calc(100% - 4px) 81.25%, 100% 75%, calc(100% - 4px) 68.75%, 100% 62.5%, calc(100% - 4px) 56.25%, 100% 50%, calc(100% - 4px) 43.75%, 100% 37.5%, calc(100% - 4px) 31.25%, 100% 25%, calc(100% - 4px) 18.75%, 100% 12.5%, calc(100% - 4px) 6.25%, 100% 0%); }
+.polaroid .fita { top: -14px; }
+
+/* mural e lado da chamada final: cinza mais escuro */
+.mural, .final .lado { background: linear-gradient(rgba(139,151,170,0.6), rgba(139,151,170,0.6)), var(--cinza-mural) url('../img/grao.webp') 0 0 / 220px; background-blend-mode: normal, multiply; }
+.mural { box-shadow: inset 0 0 0 1px rgba(2,21,46,0.22), inset 0 2px 14px rgba(2,21,46,0.14), 0 10px 26px rgba(2,21,46,0.16); }
+.bilhete { box-shadow: 0 10px 20px rgba(2,21,46,0.28), 0 2px 4px rgba(2,21,46,0.16); }
+.bilhete:nth-child(2), .bilhete:nth-child(4), .bilhete:nth-child(6) { background: #DDE6F3; }
+.bilhete:nth-child(5) { background: #fff; }
+.ficha-sob { box-shadow: 0 16px 32px rgba(2,21,46,0.32), 0 2px 6px rgba(2,21,46,0.16); }
