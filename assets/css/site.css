@@ -639,3 +639,41 @@ footer .base { margin-top: 40px; padding-top: 16px; border-top: 1px solid rgba(2
 .bilhete:nth-child(2), .bilhete:nth-child(4), .bilhete:nth-child(6) { background: #DDE6F3; }
 .bilhete:nth-child(5) { background: #fff; }
 .ficha-sob { box-shadow: 0 16px 32px rgba(2,21,46,0.32), 0 2px 6px rgba(2,21,46,0.16); }
+
+/* ===== paleta de inverno =====
+   Base fria e variada: neve, geada, gelo, azul glaciar e um lilás de fim de tarde, sempre com grão.
+   O laranja aparece só no que importa: botão principal, títulos, "Sua pergunta" e o pacote em destaque. */
+:root {
+  --neve: #F6F8FB;
+  --geada: #E7EEF7;
+  --gelo: #D6E2F0;
+  --glaciar: #A9BEDA;
+  --crepusculo: #C4C2E2;
+  --inverno-claro: linear-gradient(155deg, rgba(231,238,247,0.72), rgba(236,234,247,0.72));
+  --inverno-medio: linear-gradient(150deg, rgba(160,183,214,0.78) 0%, rgba(178,190,224,0.78) 55%, rgba(196,194,226,0.78) 100%);
+}
+
+/* faixa do topo: ardósia que puxa para o azul da noite, com grão */
+.faixa-oferta { background: linear-gradient(90deg, rgba(67,82,112,0.92), rgba(62,74,122,0.92)), #435270 url('../img/grao.webp') 0 0 / 200px; background-blend-mode: normal, multiply; }
+
+/* mural e lado da chamada final: céu de inverno (glaciar para lilás), no lugar do cinza concreto */
+.mural, .final .lado { background: var(--inverno-medio), #AFC0DC url('../img/grao.webp') 0 0 / 220px; background-blend-mode: normal, multiply; }
+.bilhete { background: #fff; }
+.bilhete:nth-child(2), .bilhete:nth-child(6) { background: #E6EEF9; }
+.bilhete:nth-child(4) { background: #EEECF9; }
+.bilhete:nth-child(5) { background: #fff; }
+
+/* fundos claros: geada com um toque lilás, nunca cinza chapado */
+.kraft, .kraft-claro, .gelo { background: var(--inverno-claro), #E4EBF5 url('../img/grao.webp') 0 0 / 220px; background-blend-mode: normal, multiply; }
+.faixa-privacidade { background: var(--inverno-claro), #E4EBF5 url('../img/grao.webp') 0 0 / 220px; background-blend-mode: normal, multiply; }
+.pagina-form main { background: var(--inverno-claro), #E4EBF5 url('../img/grao.webp') 0 0 / 220px; background-blend-mode: normal, multiply; }
+.pacote-essencial { background: linear-gradient(160deg, rgba(225,234,246,0.7), rgba(234,232,247,0.7)), #E2EAF5 url('../img/grao.webp') 0 0 / 220px; background-blend-mode: normal, multiply; }
+.tudo-essencial { box-shadow: 0 2px 8px rgba(2,21,46,0.08); }
+
+/* toques de laranja onde importa */
+.sua-pergunta .tag-sua, .ficha-pedido .tag-sua { background: var(--laranja); color: var(--marinho); }
+.sua-pergunta { border-color: rgba(255,92,0,0.55); background: rgba(255,92,0,0.05); }
+.pacote-essencial .tag-pacote { background: var(--laranja); color: var(--marinho); }
+.pacote-essencial .tudo-essencial .mais { background: var(--laranja); color: var(--marinho); }
+.nota-exemplo::before { color: var(--laranja); }
+.mural.gelo, .mural.kraft { background: var(--inverno-medio), #AFC0DC url('../img/grao.webp') 0 0 / 220px; background-blend-mode: normal, multiply; }
