@@ -677,3 +677,14 @@ footer .base { margin-top: 40px; padding-top: 16px; border-top: 1px solid rgba(2
 .pacote-essencial .tudo-essencial .mais { background: var(--laranja); color: var(--marinho); }
 .nota-exemplo::before { color: var(--laranja); }
 .mural.gelo, .mural.kraft { background: var(--inverno-medio), #AFC0DC url('../img/grao.webp') 0 0 / 220px; background-blend-mode: normal, multiply; }
+
+/* home no ritmo do Mensal: seções curtas, cada uma com a sua cor */
+.faixa-frases { background: var(--inverno-medio), #AFC0DC url('../img/grao.webp') 0 0 / 220px; background-blend-mode: normal, multiply; padding: 80px 0 88px; }
+.faixa-frases .mural { background: none; box-shadow: none; margin-top: 0; padding: 0; }
+.faixa-frases .mural-intro { font-size: 17px; padding: 8px 16px; }
+.faixa-frases .bilhetes { margin-top: 38px; gap: 34px 28px; }
+.faixa-frases .bilhete { padding: 30px 24px 24px; font-size: 17px; box-shadow: 0 12px 24px rgba(2,21,46,0.22), 0 2px 4px rgba(2,21,46,0.12); }
+.branco { background: #fff; }
+#comercial .comercial { margin-top: 0; }
+#comercial .virada { margin-top: 64px; }
+#sobre .polaroid { box-shadow: 0 16px 34px rgba(2,21,46,0.24), 0 2px 6px rgba(2,21,46,0.12); }
