@@ -950,9 +950,9 @@ footer .base { margin-top: 40px; padding-top: 16px; border-top: 1px solid rgba(2
 
 /* Mensal 3: cada pacote é uma pasta de uma cor; a pasta clicada vem para a frente */
 .pg-mensal #pacotes .pac3-abas button { color: var(--marinho); transition: transform .15s, filter .15s, margin .15s, padding .15s; }
-.pg-mensal #pacotes .pac3-abas #aba-basico { background: #9FB3D6; color: var(--marinho); }
-.pg-mensal #pacotes .pac3-abas #aba-essencial { background: #F4F6FA; color: var(--laranja-texto); }
-.pg-mensal #pacotes .pac3-abas #aba-completo { background: #3A4890; color: #fff; }
+/* as três abas no mesmo estilo (papel claro, como a Essencial); a selecionada fica com o texto laranja */
+.pg-mensal #pacotes .pac3-abas button[aria-selected] { background: #F4F6FA; color: var(--marinho); }
+.pg-mensal #pacotes .pac3-abas button[aria-selected="true"] { color: var(--laranja-texto); }
 .pg-mensal #pacotes .pac3-abas button[aria-selected="false"] { filter: brightness(.78) saturate(.9); }
 .pg-mensal #pacotes .pac3-abas button[aria-selected="false"]:hover { filter: brightness(.92); }
 
