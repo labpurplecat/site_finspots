@@ -1147,3 +1147,4 @@ footer .base { margin-top: 40px; padding-top: 16px; border-top: 1px solid rgba(2
 .pg-mensal #problema .titulo-mes-intro { display: block; margin-bottom: 14px; font-size: max(.5em, 20px); font-weight: 600; letter-spacing: -.3px; color: var(--texto-2); }
 .pg-mensal #problema .titulo-mes .sublinhado { color: var(--laranja); }
 .pg-mensal #problema .titulo-mes .sublinhado::after { content: none; }
+.pg-mensal #solucao .pa-entrega { margin-top: 26px; padding-top: 0; border-top: 0; color: #C9D2E0; }
